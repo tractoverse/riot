@@ -20,6 +20,10 @@ jobs:
       matrix:
         config:
           - {os: macos-latest,   r: 'release', vtk: 'with'}
+          # Free standard Intel macOS runner (macos-15-intel, x64): covers the
+          # macOS x86_64 flavor CRAN builds, which the arm64 macos-latest leg
+          # does not. Standard-runner billing only (not a paid larger runner).
+          - {os: macos-15-intel, r: 'release', vtk: 'with'}
           - {os: windows-latest, r: 'release', vtk: 'with'}
           - {os: ubuntu-latest,   r: 'devel',  vtk: 'with', http-user-agent: 'release'}
           - {os: ubuntu-latest,   r: 'release', vtk: 'with'}
