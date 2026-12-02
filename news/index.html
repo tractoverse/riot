@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">riot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,10 +39,19 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="riot-development-version">riot (development version)<a class="anchor" aria-label="anchor" href="#riot-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.2.1" id="riot-121">riot 1.2.1<a class="anchor" aria-label="anchor" href="#riot-121"></a></h2>
+<div class="section level4">
+<h4 id="bug-fixes-1-2-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-2-1"></a></h4>
+<ul><li>
+<code><a href="../reference/write_bundle.html">write_bundle()</a></code> no longer crashes when the argument expression is not a plain symbol (e.g. <code>write_bundle(1:5, file)</code>): the class-check abort and the success message interpolated the captured argument with <code><a href="https://rlang.r-lib.org/reference/as_name.html" class="external-link">rlang::as_name()</a></code>, which only accepts symbols. They now use <code><a href="https://rlang.r-lib.org/reference/as_label.html" class="external-link">rlang::as_label()</a></code>, which handles calls and expressions too.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="dependencies-1-2-1">Dependencies<a class="anchor" aria-label="anchor" href="#dependencies-1-2-1"></a></h4>
+<ul><li>Bumped <code>rvtk (&gt;= 0.2.0)</code> to <code>rvtk (&gt;= 0.3.0)</code>. rvtk 0.3.0 adds automatic selection of the libc++-built Linux archive when the build compiler targets libc++ (as CRAN’s <code>r-devel-linux-x86_64-fedora-clang</code> flavor does). The stricter minimum keeps that flavor from linking the GCC/libstdc++ archive, which corrupted reads and segfaulted in riot’s tests and vignettes.</li>
+</ul></div>
 </div>
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.2.0" id="riot-120">riot 1.2.0<a class="anchor" aria-label="anchor" href="#riot-120"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.2.0" id="riot-120">riot 1.2.0<a class="anchor" aria-label="anchor" href="#riot-120"></a></h2><p class="text-muted">CRAN release: 2026-11-26</p>
 <div class="section level4">
 <h4 id="new-features-1-2-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-2-0"></a></h4>
 <ul><li>

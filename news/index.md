@@ -1,8 +1,30 @@
 # Changelog
 
-## riot (development version)
+## riot 1.2.1
+
+#### Bug fixes
+
+- [`write_bundle()`](https://tractoverse.github.io/riot/reference/write_bundle.md)
+  no longer crashes when the argument expression is not a plain symbol
+  (e.g. `write_bundle(1:5, file)`): the class-check abort and the
+  success message interpolated the captured argument with
+  [`rlang::as_name()`](https://rlang.r-lib.org/reference/as_name.html),
+  which only accepts symbols. They now use
+  [`rlang::as_label()`](https://rlang.r-lib.org/reference/as_label.html),
+  which handles calls and expressions too.
+
+#### Dependencies
+
+- Bumped `rvtk (>= 0.2.0)` to `rvtk (>= 0.3.0)`. rvtk 0.3.0 adds
+  automatic selection of the libc++-built Linux archive when the build
+  compiler targets libc++ (as CRAN’s `r-devel-linux-x86_64-fedora-clang`
+  flavor does). The stricter minimum keeps that flavor from linking the
+  GCC/libstdc++ archive, which corrupted reads and segfaulted in riot’s
+  tests and vignettes.
 
 ## riot 1.2.0
+
+CRAN release: 2026-11-26
 
 #### New features
 
