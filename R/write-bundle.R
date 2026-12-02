@@ -29,7 +29,7 @@ write_bundle <- function(x, file, reference_file = NULL) {
   xq <- rlang::enquo(x)
   if (!fiber::is_bundle(x)) {
     cli::cli_abort(
-      "The input object {.code {rlang::as_name(xq)}} is not of class {.cls bundle}."
+      "The input object {.code {rlang::as_label(xq)}} is not of class {.cls bundle}."
     )
   }
 
@@ -108,7 +108,7 @@ write_bundle <- function(x, file, reference_file = NULL) {
   }
 
   cli::cli_alert_success(
-    "The bundle stored in {.code {rlang::as_name(xq)}} has been successfully exported to {.file {output_file}}."
+    "The bundle stored in {.code {rlang::as_label(xq)}} has been successfully exported to {.file {output_file}}."
   )
   invisible(x)
 }
