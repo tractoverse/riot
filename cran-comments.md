@@ -1,7 +1,7 @@
 ## Resubmission
 
 This is a resubmission. riot 1.1.0 was archived from CRAN; this release
-(v1.2.0) modernises the package:
+(v1.2.1) is a bug-fix and dependency-bound update on the modernised 1.2.0:
 
 * The S7 data model (classes `streamline` and `bundle`) has moved to the
   [fiber](https://CRAN.R-project.org/package=fiber) package (now a CRAN
@@ -11,10 +11,13 @@ This is a resubmission. riot 1.1.0 was archived from CRAN; this release
 * VTK support is now delegated to the
   [rvtk](https://CRAN.R-project.org/package=rvtk) package (now on CRAN),
   which supplies pre-compiled VTK libraries at install time; riot no longer
-  bundles VTK sources. riot requires rvtk (>= 0.2.0) and links an explicit
-  subset of VTK modules (the I/O and Common modules riot actually uses) via
-  `rvtk::LdFlagsFile(modules = ...)`, which keeps the link small and the
-  resulting package portable.
+  bundles VTK sources. riot requires rvtk (>= 0.3.0), the first release whose
+  `configure` detects a clang + libc++ compiler (as used by CRAN's
+  `r-devel-linux-x86_64-fedora-clang` flavor) and selects the matching
+  libc++-built Linux archive instead of the GCC/libstdc++ one. riot links an
+  explicit subset of VTK modules (the I/O and Common modules riot actually
+  uses) via `rvtk::LdFlagsFile(modules = ...)`, which keeps the link small and
+  the resulting package portable.
 * Two new vignettes document the user-facing API and the internal design.
 
 ## Test environments
@@ -64,10 +67,12 @@ re-distributed with the tarball.
   *Writing R Extensions* manual). VTK is linked (not vendored) via the
   `rvtk` package under its BSD-3-Clause license. Provenance records are in
   `LICENSE.md` and `inst/brand/NOTICE`.
-* The rvtk dependency (>= 0.2.0) is fully rolled out on CRAN; all CRAN check
-  flavors pass. Early win-builder/R-hub runs against rvtk 0.1.3 were affected
-  by issues in that older release (not by riot); the current R-hub Windows
-  leg passes with the `local::.` workaround in place.
+* The rvtk dependency passes all CRAN check flavors (rvtk 0.2.0 is green on
+  every flavor including `r-devel-linux-x86_64-fedora-clang`). riot requires
+  rvtk (>= 0.3.0), which is not yet on CRAN as of this submission cycle; riot
+  is submitted once 0.3.0 lands. Early win-builder/R-hub runs against rvtk
+  0.1.3 were affected by issues in that older release (not by riot); the
+  current R-hub Windows leg passes with the `local::.` workaround in place.
 * A null-pointer issue in the VTK reader (string point-data arrays) found by
   the clang-asan/clang-ubsan legs was fixed. The fix was verified locally on
   macOS (arm64): building the pre-fix snapshot with `-fsanitize=undefined`
@@ -77,12 +82,13 @@ re-distributed with the tarball.
   full test suite (128/128) under UBSan with no reports.
 * CRAN's `r-devel-linux-x86_64-fedora-clang` flavor compiles packages with
   clang, which targets libc++, while the pre-built VTK static archives rvtk
-  supplies are built with GCC/libstdc++. To remove that ABI risk, rvtk now
-  ships a clang/libc++-built variant of the Linux x86_64 archive and its
-  `configure` selects it automatically when the build compiler targets
-  libc++. riot's CI runs a dedicated leg that installs rvtk and riot with a
-  clang + libc++ toolchain and asserts the libc++ archive is the one that was
-  linked (see the `rvtk-check` workflow).
+  supplied before 0.3.0 were built with GCC/libstdc++. To remove that ABI risk,
+  rvtk now ships a clang/libc++-built variant of the Linux x86_64 archive and
+  its `configure` selects it automatically when the build compiler targets
+  libc++. riot's CI runs dedicated legs that install rvtk and riot with a
+  clang + libc++ toolchain — `rvtk-check` against the rvtk development line
+  and the `R-CMD-check` matrix against the released CRAN package once rvtk
+  0.3.0 lands — and assert the libc++ archive is the one that was linked.
 * DIPY-backed formats (`.trx`, `.fib`, `.dpy`) require an optional Python
   environment with the `dipy` package, provisioned automatically by
   `reticulate` on first use; they are covered by tests only when such an
