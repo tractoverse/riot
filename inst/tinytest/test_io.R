@@ -169,6 +169,17 @@ expect_equal(
 sl_lone <- tr_vtk@streamlines[[1L]]
 expect_error(write_bundle(sl_lone, tempfile(fileext = ".vtk")))
 
+# cli glue regression: the class-check abort and the success message
+# interpolate the captured argument with rlang::as_label(). as_name() rejects
+# call quosures ("Can't convert a call to a string") — the abort crashed on
+# CRAN's fedora-clang flavor for call-shaped arguments such as `1:5`.
+expect_error(write_bundle(1:5, tempfile(fileext = ".vtk")), pattern = "1:5")
+# same interpolation on the success path, with a call quosure that evaluates
+# to a bundle (as_label() must not error here either)
+out_cli <- tempfile(fileext = ".vtp")
+on.exit(unlink(out_cli), add = TRUE)
+expect_true(fiber::is_bundle(write_bundle(list(tr_vtk)[[1L]], out_cli)))
+
 # unsupported output extension
 expect_error(write_bundle(tr_vtk, tempfile(fileext = ".csv")))
 

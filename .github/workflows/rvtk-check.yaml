@@ -88,8 +88,8 @@ jobs:
           # `__try_use_facet` / `__cxa_call_terminate` at dlopen).  This leg
           # forces rvtk's configure (via R_MAKEVARS_USER) to detect libc++ and
           # pick the `*-linux-x86_64-libcxx` archive, then proves riot links and
-          # runs against it.
-          - {os: ubuntu-latest,  r: 'release', vtk: 'prebuilt-static-libcxx'}
+          # runs against it.  R devel matches the CRAN flavor exactly.
+          - {os: ubuntu-latest,  r: 'devel',    vtk: 'prebuilt-static-libcxx', http-user-agent: 'release'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
