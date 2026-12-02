@@ -25,16 +25,17 @@ jobs:
           - {os: ubuntu-latest,   r: 'release', vtk: 'with'}
           - {os: ubuntu-latest,   r: 'oldrel-1', vtk: 'with'}
           - {os: ubuntu-latest,   r: 'release', vtk: 'without'}
-          # Fedora-clang ABI guard: replicate CRAN's r-devel-linux-x86_64-fedora-clang
-          # toolchain (clang + libc++) against the rvtk installed via Remotes
-          # (astamm/rvtk = 0.3.0; once 0.3.0 lands on CRAN and Remotes is dropped,
-          # this becomes the released-CRAN-package leg). No system VTK is installed,
-          # so rvtk's configure downloads the prebuilt archive; R_MAKEVARS_USER
-          # forces clang++ -stdlib=libc++, which makes configure select the
-          # *-linux-x86_64-libcxx variant. The full check (incl. vignette rebuilds)
-          # runs under this toolchain, and an assertion step below proves the
-          # libc++ archive was linked.
-          - {os: ubuntu-latest,   r: 'release', vtk: 'prebuilt-static-libcxx'}
+          # Fedora-clang ABI guard: replicate CRAN's
+          # r-devel-linux-x86_64-fedora-clang flavor exactly — R devel, and a
+          # clang + libc++ toolchain for package compilation. rvtk is installed
+          # via Remotes (astamm/rvtk = 0.3.0; once 0.3.0 lands on CRAN and
+          # Remotes is dropped, this becomes the released-CRAN-package leg). No
+          # system VTK is installed, so rvtk's configure downloads the prebuilt
+          # archive; R_MAKEVARS_USER forces clang++ -stdlib=libc++, which makes
+          # configure select the *-linux-x86_64-libcxx variant. The full check
+          # (incl. vignette rebuilds) runs under this toolchain, and an
+          # assertion step below proves the libc++ archive was linked.
+          - {os: ubuntu-latest,   r: 'devel',   vtk: 'prebuilt-static-libcxx', http-user-agent: 'release'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
