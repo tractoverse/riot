@@ -13,7 +13,7 @@ jobs:
   R-CMD-check:
     runs-on: ${{ matrix.config.os }}
 
-    name: ${{ matrix.config.os }} (${{ matrix.config.r }}) - ${{ matrix.config.vtk }} preinstalled VTK
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }}) - ${{ matrix.config.vtk }} VTK
 
     strategy:
       fail-fast: false
@@ -25,6 +25,16 @@ jobs:
           - {os: ubuntu-latest,   r: 'release', vtk: 'with'}
           - {os: ubuntu-latest,   r: 'oldrel-1', vtk: 'with'}
           - {os: ubuntu-latest,   r: 'release', vtk: 'without'}
+          # Fedora-clang ABI guard: replicate CRAN's r-devel-linux-x86_64-fedora-clang
+          # toolchain (clang + libc++) against the rvtk installed via Remotes
+          # (astamm/rvtk = 0.3.0; once 0.3.0 lands on CRAN and Remotes is dropped,
+          # this becomes the released-CRAN-package leg). No system VTK is installed,
+          # so rvtk's configure downloads the prebuilt archive; R_MAKEVARS_USER
+          # forces clang++ -stdlib=libc++, which makes configure select the
+          # *-linux-x86_64-libcxx variant. The full check (incl. vignette rebuilds)
+          # runs under this toolchain, and an assertion step below proves the
+          # libc++ archive was linked.
+          - {os: ubuntu-latest,   r: 'release', vtk: 'prebuilt-static-libcxx'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -56,6 +66,27 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y libvtk9-dev || sudo apt-get install -y libvtk-dev
+
+      # Fedora-clang leg: clang + libc++ toolchain (CRAN's fedora-clang flavor
+      # compiles packages with clang defaulting to libc++, which cannot load a
+      # GCC/libstdc++-built archive). R exports CXX from R_MAKEVARS_USER into
+      # rvtk configure's environment, which is how it detects libc++ and selects
+      # the *-linux-x86_64-libcxx prebuilt archive (see rvtk-check.yaml).
+      - name: Install clang + libc++ toolchain (fedora-clang leg)
+        if: matrix.config.vtk == 'prebuilt-static-libcxx'
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang libc++-dev libc++abi-dev
+          cat > "$RUNNER_TEMP/Makevars" << 'EOF'
+          CXX=clang++ -stdlib=libc++
+          CXX11=clang++ -stdlib=libc++
+          CXX14=clang++ -stdlib=libc++
+          CXX17=clang++ -stdlib=libc++
+          CXX20=clang++ -stdlib=libc++
+          CC=clang
+          EOF
+          echo "R_MAKEVARS_USER=$RUNNER_TEMP/Makevars" >> "$GITHUB_ENV"
 
       - name: Cache VTK build (Linux without VTK)
         if: runner.os == 'Linux' && matrix.config.vtk == 'without'
@@ -110,6 +141,15 @@ jobs:
           extra-packages: any::rcmdcheck, github::r-lib/sessioninfo, local::.
           needs: check
           cache-version: ${{ matrix.config.vtk }}
+
+      - name: Assert rvtk linked the libc++ prebuilt archive (fedora-clang leg)
+        if: matrix.config.vtk == 'prebuilt-static-libcxx'
+        shell: Rscript {0}
+        run: |
+          conf <- rvtk:::read_vtk_conf()
+          stdlib <- conf[["VTK_STDLIB"]]
+          cat("rvtk VTK_STDLIB:", stdlib, "\n")
+          stopifnot(identical(stdlib, "libc++"))
 
       - uses: r-lib/actions/check-r-package@v2
         with:
