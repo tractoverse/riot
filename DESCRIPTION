@@ -49,8 +49,6 @@ Imports:
     fs,
     rlang,
     rvtk (>= 0.3.0)
-Remotes: 
-    astamm/rvtk
 Suggests: 
     knitr,
     pkgdown,
@@ -63,5 +61,5 @@ SystemRequirements: Python (>= 3.7) with the 'dipy' package is optional;
 URL: https://github.com/tractoverse/riot,
     https://tractoverse.github.io/riot/
 BugReports: https://github.com/tractoverse/riot/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/roxygen2/markdown: TRUE

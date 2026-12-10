@@ -67,12 +67,12 @@ re-distributed with the tarball.
   *Writing R Extensions* manual). VTK is linked (not vendored) via the
   `rvtk` package under its BSD-3-Clause license. Provenance records are in
   `LICENSE.md` and `inst/brand/NOTICE`.
-* The rvtk dependency passes all CRAN check flavors (rvtk 0.2.0 is green on
-  every flavor including `r-devel-linux-x86_64-fedora-clang`). riot requires
-  rvtk (>= 0.3.0), which is not yet on CRAN as of this submission cycle; riot
-  is submitted once 0.3.0 lands. Early win-builder/R-hub runs against rvtk
-  0.1.3 were affected by issues in that older release (not by riot); the
-  current R-hub Windows leg passes with the `local::.` workaround in place.
+* The rvtk dependency passes all CRAN check flavors: rvtk 0.3.0 (the
+  required version, `rvtk (>= 0.3.0)`) is green on all 13 flavors including
+  `r-devel-linux-x86_64-fedora-clang`. Early win-builder/R-hub runs against
+  rvtk 0.1.3 were affected by issues in that older release (not by riot);
+  the current R-hub Windows leg passes with the `local::.` workaround in
+  place.
 * A null-pointer issue in the VTK reader (string point-data arrays) found by
   the clang-asan/clang-ubsan legs was fixed. The fix was verified locally on
   macOS (arm64): building the pre-fix snapshot with `-fsanitize=undefined`
@@ -87,8 +87,8 @@ re-distributed with the tarball.
   its `configure` selects it automatically when the build compiler targets
   libc++. riot's CI runs dedicated legs that install rvtk and riot with a
   clang + libc++ toolchain — `rvtk-check` against the rvtk development line
-  and the `R-CMD-check` matrix against the released CRAN package once rvtk
-  0.3.0 lands — and assert the libc++ archive is the one that was linked.
+  and the `R-CMD-check` matrix against the released CRAN package — and assert
+  the libc++ archive is the one that was linked.
 * DIPY-backed formats (`.trx`, `.fib`, `.dpy`) require an optional Python
   environment with the `dipy` package, provisioned automatically by
   `reticulate` on first use; they are covered by tests only when such an
