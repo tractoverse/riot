@@ -16,9 +16,16 @@ component in riot, in line with the tractoverse package licensing rule
      shared object for the medInria FDS reader/writer.
    - Modifications: `tinyxml2.cpp` was modified to avoid `printf`/`stdout`
      per the *Writing R Extensions* manual ("R has its own input/output
-     mechanism"). The original license header is retained in both files (as
-     required by condition 3 of the zlib notice: "This notice may not be
-     removed or altered from any source distribution").
+     mechanism"); the non-standard `fseeko64`/`ftello64` LFS64 aliases are
+     selected only under glibc, since musl libc >= 1.2.4 removed them (all
+     other platforms use the standard `fseeko`/`ftello`); and two defensive
+     fixes were cherry-picked from upstream TinyXML-2 master: a null-pointer
+     guard in `XMLDocument::DeleteNode()` (upstream commit aba13c50b,
+     PR #1057) and a null-`format` guard in the `TIXML_VSCPRINTF` shim
+     (upstream commit e48a1310f, PR #1064). The original license header is
+     retained in both files (as required by condition 3 of the zlib notice:
+     "This notice may not be removed or altered from any source
+     distribution").
    - Attribution: "TinyXML-2, original code by Lee Thomason
      (www.grinninglizard.com), zlib license." See LICENSE.md.
    - SPDX: Zlib.
