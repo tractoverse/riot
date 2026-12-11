@@ -1,7 +1,24 @@
 ## Resubmission
 
-This is a resubmission. riot 1.1.0 was archived from CRAN; this release
-(v1.2.1) is a bug-fix and dependency-bound update on the modernised 1.2.0:
+This is a resubmission. riot 1.2.1 was returned by the CRAN auto-check
+service with one additional-issue failure, both now addressed in 1.2.2:
+
+* **musl compile error (fixed):** the bundled TinyXML-2 used the non-standard
+  `fseeko64`/`ftello64` LFS64 aliases on 64-bit Unix, which musl libc >= 1.2.4
+  no longer provides. On musl the code now uses the standard `fseeko`/`ftello`
+  (glibc, musl and BSDs all provide them); the LFS64 names are only used on
+  non-musl 64-bit Unix as before.
+* **URL NOTE (fixed):** `https://med.inria.fr` times out in CRAN incoming
+  checks. All references now point to
+  `https://gitlab.inria.fr/visages/medinria-public`.
+* The `clang-UBSAN` additional check only failed against the pre-fix rvtk VTK
+  archives (the report predates the rvtk 0.3.0 archive rebuild by ~2 hours);
+  CRAN's own pretest now reports `clang-san: OK`. As belt-and-braces, riot now
+  guards against a null VTK points data array in both the reader and the
+  writer instead of dereferencing it.
+
+riot 1.2.1 was itself a bug-fix and dependency-bound update on the
+modernised 1.2.0 (which was archived from CRAN):
 
 * The S7 data model (classes `streamline` and `bundle`) has moved to the
   [fiber](https://CRAN.R-project.org/package=fiber) package (now a CRAN
@@ -59,6 +76,20 @@ re-distributed with the tarball.
 * R-hub sanitizer legs (`clang-asan`, `clang-ubsan`) were run on the merged
   UB fix but stalled in R-hub's linux-container queue; the fix was instead
   verified locally with UBSan (see below).
+
+## Additional checks (CRAN auto-check on the 1.2.1 submission)
+
+* `clang-UBSAN`: the SEGV in `vtkPoints::InsertNextPoint` was caused by a
+  null internal data array in the pre-0.3.0 rvtk VTK archives, which were
+  rebuilt (Dec 3 2026) with the vtkPoints constructor fully initializing its
+  data array. The log predates that rebuild. CRAN's own pretest on 1.2.1
+  reports `clang-san: OK`, and riot additionally guards against a null points
+  array in both reader and writer.
+* `musl`: compile failure on `fseeko64`/`ftello64` in the bundled TinyXML-2,
+  fixed in 1.2.2 (see Resubmission note above).
+* `r-release-macos-*` WARNs on 1.2.0 were stale logs (pre-fix darwin
+  archives with a newer macOS deployment target); the archives were rebuilt
+  with target 13.0 and rvtk 0.3.0 is green on all 13 CRAN flavors.
 
 ## Notes for CRAN reviewers
 

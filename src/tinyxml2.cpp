@@ -107,12 +107,12 @@ static inline int TIXML_VSCPRINTF(const char *format, va_list va) {
 #elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__ANDROID__)
 #define TIXML_FSEEK fseeko
 #define TIXML_FTELL ftello
-#elif defined(__unix__) && defined(__x86_64__)
+#elif defined(__unix__) && defined(__x86_64__) && !defined(__MUSL__)
 #define TIXML_FSEEK fseeko64
 #define TIXML_FTELL ftello64
 #else
-#define TIXML_FSEEK fseek
-#define TIXML_FTELL ftell
+#define TIXML_FSEEK fseeko
+#define TIXML_FTELL ftello
 #endif
 
 static const char LINE_FEED =

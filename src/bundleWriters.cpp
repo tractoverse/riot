@@ -74,6 +74,8 @@ void ListToPolyData(cpp11::list inputData,
   polyData->Allocate();
 
   vtkSmartPointer<vtkPoints> myPoints = vtkSmartPointer<vtkPoints>::New();
+  if (!myPoints->GetData())
+    cpp11::stop("VTK failed to initialize the points data array");
   unsigned int numberOfStreamlines =
       static_cast<unsigned int>(StreamlineId_col[numberOfRows - 1]);
   cpp11::message("Number of streamlines: %d", numberOfStreamlines);
