@@ -251,7 +251,12 @@
 <div class="section level3">
 <h3 id="tinyxml-2">TinyXML-2<a class="anchor" aria-label="anchor" href="#tinyxml-2"></a>
 </h3>
-<p><strong>riot</strong> bundles <a href="https://github.com/leethomason/tinyxml2" class="external-link">TinyXML-2</a>. <code>tinyxml2.cpp</code> has been modified to avoid the use of <code>stdout</code> and <code>printf</code> as per <em>Writing R Extensions</em> manual recommendations because <code>R</code> has its own input/output mechanism for writing to the console.</p>
+<p><strong>riot</strong> bundles <a href="https://github.com/leethomason/tinyxml2" class="external-link">TinyXML-2</a>. <code>tinyxml2.cpp</code> has been modified in three ways:</p>
+<ul>
+<li>the use of <code>stdout</code> and <code>printf</code> was avoided, as per <em>Writing R Extensions</em> manual recommendations, because <code>R</code> has its own input/output mechanism for writing to the console;</li>
+<li>the <code>fseeko64</code>/<code>ftello64</code> pair is only selected on Linux systems that provide those LFS64 aliases — i.e. under glibc — since they were removed in musl libc &gt;= 1.2.4; all other platforms (including musl) fall back to the standard <code>fseeko</code>/<code>ftello</code>;</li>
+<li>two upstream defensive fixes are folded in: a null-pointer guard in <code>XMLDocument::DeleteNode()</code> and a null-<code>format</code> guard in the <code>TIXML_VSCPRINTF</code> shim (see <code>inst/brand/NOTICE</code> for the upstream commit references).</li>
+</ul>
 </div>
 </div>
 <div class="section level2">
