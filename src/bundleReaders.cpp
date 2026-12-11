@@ -178,6 +178,8 @@ PolyDataToList(const vtkSmartPointer<vtkPolyData> &inputData) {
   vtkSmartPointer<vtkPointData> pointData = inputData->GetPointData();
 
   unsigned int numberOfPoints = inputData->GetNumberOfPoints();
+  if (numberOfPoints > 0 && inputData->GetPoints()->GetData() == nullptr)
+    cpp11::stop("VTK geometry is missing the points data array");
   unsigned int numberOfStreamlines = inputData->GetNumberOfLines();
   unsigned int numArrays = pointData->GetNumberOfArrays();
 

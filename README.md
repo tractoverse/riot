@@ -22,7 +22,7 @@ exporting tractography data to and from `R`. Currently supported
 importing formats are:
 
 - native [VTK](https://vtk.org) `.vtk` and `.vtp` files;
-- [medInria](https://med.inria.fr) `.fds` files;
+- [medInria](https://gitlab.inria.fr/visages/medinria-public) `.fds` files;
 - [MRtrix](https://mrtrix.readthedocs.io/en/latest/getting_started/image_data.html)
   `.tck/.tsf` files;
 - [TrackVis](https://trackvis.org/docs/?subsect=fileformat) `.trk`
@@ -52,7 +52,7 @@ The package also allows to write bundles back into the following
 exporting formats:
 
 - native [VTK](https://vtk.org) `.vtk` and `.vtp` files; or,
-- [medInria](https://med.inria.fr) `.fds` files;
+- [medInria](https://gitlab.inria.fr/visages/medinria-public) `.fds` files;
 - `.trk`, `.tck`, `.trx`, `.fib`, and `.dpy` files through the ‘DIPY’
   Python library (requires a reference image).
 
@@ -119,7 +119,7 @@ uf_left_vtp
 #> 
 ```
 
-### [medInria](https://med.inria.fr) `.fds` files
+### [medInria](https://gitlab.inria.fr/visages/medinria-public) `.fds` files
 
 ``` r
 uf_left_fds <- read_bundle(system.file(
