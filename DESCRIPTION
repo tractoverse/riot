@@ -1,6 +1,6 @@
 Package: riot
 Title: R Inputs/Outputs for Tractography
-Version: 1.2.1
+Version: 1.2.2
 Authors@R: c(
     person(
         given = "Aymeric",
