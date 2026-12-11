@@ -223,7 +223,7 @@ installation is ever required.
 ### TinyXML-2
 
 **riot** bundles [TinyXML-2](https://github.com/leethomason/tinyxml2).
-`tinyxml2.cpp` has been modified in two ways:
+`tinyxml2.cpp` has been modified in three ways:
 
 - the use of `stdout` and `printf` was avoided, as per *Writing R
   Extensions* manual recommendations, because `R` has its own
@@ -231,7 +231,11 @@ installation is ever required.
 - the `fseeko64`/`ftello64` pair is only selected on Linux systems that
   provide those LFS64 aliases — i.e. under glibc — since they were
   removed in musl libc \>= 1.2.4; all other platforms (including musl)
-  fall back to the standard `fseeko`/`ftello`.
+  fall back to the standard `fseeko`/`ftello`;
+- two upstream defensive fixes are folded in: a null-pointer guard in
+  `XMLDocument::DeleteNode()` and a null-`format` guard in the
+  `TIXML_VSCPRINTF` shim (see `inst/brand/NOTICE` for the upstream
+  commit references).
 
 ## Acknowledgements
 

@@ -3,11 +3,14 @@
 This is a resubmission. riot 1.2.1 was returned by the CRAN auto-check
 service with one additional-issue failure, both now addressed in 1.2.2:
 
-* **musl compile error (fixed):** the bundled TinyXML-2 used the non-standard
-  `fseeko64`/`ftello64` LFS64 aliases on 64-bit Unix, which musl libc >= 1.2.4
-  no longer provides. On musl the code now uses the standard `fseeko`/`ftello`
-  (glibc, musl and BSDs all provide them); the LFS64 names are only used on
-  non-musl 64-bit Unix as before.
+* **musl compile error (fixed):** the bundled TinyXML-2 selected the
+  non-standard `fseeko64`/`ftello64` LFS64 aliases on 64-bit Unix, which musl
+  libc >= 1.2.4 no longer provides. Those aliases are now used only under
+  glibc (`__GLIBC__`); everywhere else (musl, BSD, Apple, 32-bit Unix) the
+  code uses the standard `fseeko`/`ftello`. The fix was verified by compiling
+  the bundled sources in a musl x86_64 container (alpine; the failing
+  configuration) and a glibc x86_64 container (debian), and a musl compile
+  gate was added to riot's CI to keep it fixed.
 * **URL NOTE (fixed):** `https://med.inria.fr` times out in CRAN incoming
   checks. All references now point to
   `https://gitlab.inria.fr/visages/medinria-public`.
@@ -94,8 +97,11 @@ re-distributed with the tarball.
 ## Notes for CRAN reviewers
 
 * The only vendored/bundled third-party source is TinyXML-2 (zlib license,
-  license header retained, modified only to avoid `printf`/`stdout` per the
-  *Writing R Extensions* manual). VTK is linked (not vendored) via the
+  license header retained, modified to avoid `printf`/`stdout` per the
+  *Writing R Extensions* manual, and to fold in two upstream defensive fixes:
+  a null-pointer guard in `XMLDocument::DeleteNode()` and a null-`format`
+  guard in the `TIXML_VSCPRINTF` shim; provenance recorded in
+  `inst/brand/NOTICE`). VTK is linked (not vendored) via the
   `rvtk` package under its BSD-3-Clause license. Provenance records are in
   `LICENSE.md` and `inst/brand/NOTICE`.
 * The rvtk dependency passes all CRAN check flavors: rvtk 0.3.0 (the
