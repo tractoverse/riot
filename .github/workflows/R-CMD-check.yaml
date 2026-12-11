@@ -160,3 +160,35 @@ jobs:
         with:
           upload-snapshots: true
           build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'
+
+  # musl compile-gate: CRAN's additional checks run r-devel-linux-x86_64-musl.
+  # musl libc >= 1.2.4 removed the LFS64 aliases (fseeko64/ftello64), which the
+  # vendored tinyxml2.cpp must not rely on. There is no musl runner on GitHub,
+  # so compile the vendored file directly inside an Alpine (musl) container,
+  # mirroring how the CRAN musl failure was reproduced locally. The R-only bits
+  # (cpp11.hpp include, Rprintf) are stubbed out so the file compiles standalone.
+  musl-compile:
+    runs-on: ubuntu-latest
+    container: alpine:3.21
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install build tools
+        run: apk add --no-cache g++ make
+
+      - name: Stub R-only bits
+        run: |
+          cat > cpp11.hpp <<'EOF'
+          #include <cstdio>
+          #include <exception>
+          #include <stdexcept>
+          namespace cpp11 {
+          inline void stop(const char* msg) { throw std::runtime_error(msg); }
+          }
+          #ifndef Rprintf
+          #define Rprintf printf
+          #endif
+          EOF
+
+      - name: Compile vendored tinyxml2.cpp under musl
+        run: g++ -std=c++11 -Wall -I. -c src/tinyxml2.cpp -o tinyxml2.o

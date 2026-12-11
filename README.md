@@ -22,7 +22,8 @@ exporting tractography data to and from `R`. Currently supported
 importing formats are:
 
 - native [VTK](https://vtk.org) `.vtk` and `.vtp` files;
-- [medInria](https://gitlab.inria.fr/visages/medinria-public) `.fds` files;
+- [medInria](https://gitlab.inria.fr/visages/medinria-public) `.fds`
+  files;
 - [MRtrix](https://mrtrix.readthedocs.io/en/latest/getting_started/image_data.html)
   `.tck/.tsf` files;
 - [TrackVis](https://trackvis.org/docs/?subsect=fileformat) `.trk`
@@ -52,7 +53,8 @@ The package also allows to write bundles back into the following
 exporting formats:
 
 - native [VTK](https://vtk.org) `.vtk` and `.vtp` files; or,
-- [medInria](https://gitlab.inria.fr/visages/medinria-public) `.fds` files;
+- [medInria](https://gitlab.inria.fr/visages/medinria-public) `.fds`
+  files;
 - `.trk`, `.tck`, `.trx`, `.fib`, and `.dpy` files through the ‘DIPY’
   Python library (requires a reference image).
 
@@ -227,8 +229,8 @@ installation is ever required.
   Extensions* manual recommendations, because `R` has its own
   input/output mechanism for writing to the console;
 - the `fseeko64`/`ftello64` pair is only selected on Linux systems that
-  provide those LFS64 aliases — i.e. under glibc — since they were
-  removed in musl libc >= 1.2.4; all other platforms (including musl)
+  provide those LFS64 aliases — i.e. under glibc — since they were
+  removed in musl libc \>= 1.2.4; all other platforms (including musl)
   fall back to the standard `fseeko`/`ftello`.
 
 ## Acknowledgements
