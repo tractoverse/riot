@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">riot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,17 @@
       <small>Source: <a href="https://github.com/tractoverse/riot/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.2" id="riot-122">riot 1.2.2<a class="anchor" aria-label="anchor" href="#riot-122"></a></h2>
+<div class="section level4">
+<h4 id="bug-fixes-1-2-2">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-2-2"></a></h4>
+<ul><li>Fixed a compile error on musl-based systems (CRAN’s <code>musl</code> additional check): the bundled TinyXML-2 used the non-standard <code>fseeko64</code>/<code>ftello64</code> LFS64 aliases on 64-bit Unix, which musl libc &gt;= 1.2.4 no longer defines. They are now only used on non-musl 64-bit Unix; other Unix-like systems fall back to the standard <code>fseeko</code>/<code>ftello</code>.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="documentation-1-2-2">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-2-2"></a></h4>
+<ul><li>Replaced the <code>https://med.inria.fr</code> URL (which times out in CRAN incoming checks) with the reachable <code>https://gitlab.inria.fr/visages/medinria-public</code> in the documentation, README and vignette.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.1" id="riot-121">riot 1.2.1<a class="anchor" aria-label="anchor" href="#riot-121"></a></h2>
 <div class="section level4">

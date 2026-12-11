@@ -28,7 +28,8 @@ write_bundle(x, file, reference_file = NULL)
 
   - standard [VTK](https://vtk.org) formats `.vtk` and `.vtp`,
 
-  - [medInria](https://med.inria.fr) `.fds` format,
+  - [medInria](https://gitlab.inria.fr/visages/medinria-public) `.fds`
+    format,
 
   - [MRtrix](https://mrtrix.readthedocs.io/en/latest/getting_started/image_data.html)
     `.tck/.tsf` format,

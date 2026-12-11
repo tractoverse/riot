@@ -1,5 +1,23 @@
 # Changelog
 
+## riot 1.2.2
+
+#### Bug fixes
+
+- Fixed a compile error on musl-based systems (CRAN’s `musl` additional
+  check): the bundled TinyXML-2 used the non-standard
+  `fseeko64`/`ftello64` LFS64 aliases on 64-bit Unix, which musl libc
+  \>= 1.2.4 no longer defines. They are now only used on non-musl 64-bit
+  Unix; other Unix-like systems fall back to the standard
+  `fseeko`/`ftello`.
+
+#### Documentation
+
+- Replaced the `https://med.inria.fr` URL (which times out in CRAN
+  incoming checks) with the reachable
+  `https://gitlab.inria.fr/visages/medinria-public` in the
+  documentation, README and vignette.
+
 ## riot 1.2.1
 
 #### Bug fixes

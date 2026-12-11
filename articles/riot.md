@@ -44,7 +44,7 @@ reads:
 | Format | Extension | Notes |
 |----|----|----|
 | [VTK](https://vtk.org) legacy & XML | `.vtk`, `.vtp` | native, compiled in C++ |
-| [medInria](https://med.inria.fr) | `.fds` | native, compiled in C++ |
+| [medInria](https://gitlab.inria.fr/visages/medinria-public) | `.fds` | native, compiled in C++ |
 | [MRtrix](https://mrtrix.readthedocs.io/en/latest/getting_started/image_data.html) | `.tck`, `.tsf` | native, pure R |
 | [TrackVis](https://trackvis.org/docs/?subsect=fileformat) | `.trk` | native, hybrid R/C++ |
 | TrackVis TRX | `.trx` | via ‘DIPY’ (Python) |
@@ -205,13 +205,13 @@ out <- file.path(tempdir(), "UF_left_copy.vtk")
 write_bundle(uf_left_vtk, out)
 #> Number of streamlines: 2042
 #> Number of arrays: 0
-#> ✔ The bundle stored in `uf_left_vtk` has been successfully exported to '/tmp/Rtmp0e4z66/UF_left_copy.vtk'.
+#> ✔ The bundle stored in `uf_left_vtk` has been successfully exported to '/tmp/RtmpOMauVN/UF_left_copy.vtk'.
 
 # Round-trip: read it back
 uf_left_copy <- read_bundle(out)
 #> Number of data points: 38697
 #> Number of streamlines: 2042
-#> ✔ The bundle stored in '/tmp/Rtmp0e4z66/UF_left_copy.vtk' has been successfully imported.
+#> ✔ The bundle stored in '/tmp/RtmpOMauVN/UF_left_copy.vtk' has been successfully imported.
 all.equal(uf_left_vtk, uf_left_copy)
 #> [1] TRUE
 ```
