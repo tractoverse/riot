@@ -49,6 +49,8 @@ Imports:
     fs,
     rlang,
     rvtk (>= 0.3.1)
+Remotes: 
+    astamm/rvtk
 Suggests: 
     knitr,
     pkgdown,
