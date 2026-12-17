@@ -1,3 +1,15 @@
+# riot 1.2.3
+
+### Dependencies
+
+* Bumped `rvtk (>= 0.3.0)` to `rvtk (>= 0.3.1)`. rvtk 0.3.1 rebuilds the
+  pre-built Linux x86_64 (and aarch64) static VTK archives on an Ubuntu 22.04
+  baseline (GCC 11 / glibc 2.35) and the macOS x86_64 archive with an 11.0
+  deployment target, fixing load failures on Ubuntu 22.04 (undefined
+  `__try_use_facet` symbols) and a link-time warning on CRAN's
+  `r-release-macos-x86_64` flavor. The stricter minimum guarantees riot
+  installs against the corrected archives.
+
 # riot 1.2.2
 
 ### Bug fixes
@@ -5,8 +17,8 @@
 * Fixed a compile error on musl-based systems (CRAN's `musl` additional
   check): the bundled TinyXML-2 used the non-standard `fseeko64`/`ftello64`
   LFS64 aliases on 64-bit Unix, which musl libc >= 1.2.4 no longer defines.
-  They are now only used on non-musl 64-bit Unix; other Unix-like systems
-  fall back to the standard `fseeko`/`ftello`.
+  They are now used only on glibc 64-bit Unix; other Unix-like systems
+  (musl, BSD, Apple, 32-bit Unix) fall back to the standard `fseeko`/`ftello`.
 
 ### Documentation
 

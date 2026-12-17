@@ -32,8 +32,7 @@ jobs:
           # Fedora-clang ABI guard: replicate CRAN's
           # r-devel-linux-x86_64-fedora-clang flavor exactly — R devel, and a
           # clang + libc++ toolchain for package compilation. rvtk is installed
-          # via Remotes (astamm/rvtk = 0.3.0; once 0.3.0 lands on CRAN and
-          # Remotes is dropped, this becomes the released-CRAN-package leg). No
+          # from CRAN (>= 0.3.1) via the Imports field. No
           # system VTK is installed, so rvtk's configure downloads the prebuilt
           # archive; R_MAKEVARS_USER forces clang++ -stdlib=libc++, which makes
           # configure select the *-linux-x86_64-libcxx variant. The full check

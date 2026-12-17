@@ -1,18 +1,37 @@
 ## Resubmission
 
-This is a resubmission. riot 1.2.1 was returned by the CRAN auto-check
-service with one additional-issue failure, both now addressed in 1.2.2:
+This is a resubmission. riot 1.2.2 was returned by the CRAN auto-check
+service with one warning on `r-release-macos-x86_64`, now addressed in 1.2.3:
 
-* **musl compile error (fixed):** the bundled TinyXML-2 selected the
-  non-standard `fseeko64`/`ftello64` LFS64 aliases on 64-bit Unix, which musl
-  libc >= 1.2.4 no longer provides. Those aliases are now used only under
-  glibc (`__GLIBC__`); everywhere else (musl, BSD, Apple, 32-bit Unix) the
-  code uses the standard `fseeko`/`ftello`. The fix was verified by compiling
-  the bundled sources in a musl x86_64 container (alpine; the failing
+* **macOS x86_64 link-time WARN (fixed):** riot links the pre-built static
+  VTK archives supplied by rvtk. The archives built for rvtk 0.3.0 targeted
+  macOS 13.0 (`CMAKE_OSX_DEPLOYMENT_TARGET=13.0`), while CRAN's
+  `r-release-macos-x86_64` flavor builds R with an 11.0 deployment target,
+  producing ~1200 lines of
+  `ld: warning: object file ... was built for newer macOS version (13.0) than
+  being linked (11.0)`. rvtk 0.3.1 rebuilds the macOS x86_64 archive with an
+  11.0 deployment target (the arm64 archive stays at 13.0, matching the arm64
+  R build) and asserts the resulting `minos` before packaging. riot now
+  requires `rvtk (>= 0.3.1)` so installs resolve the corrected archives.
+* **Ubuntu 22.04 load failure (fixed):** the same rvtk 0.3.1 release rebuilds
+  the Linux x86_64 and aarch64 pre-built archives on the Ubuntu 22.04
+  baseline (GCC 11 / glibc 2.35) instead of Ubuntu 24.04 (GCC 13 / glibc
+  2.39). The previous archives failed to load on Ubuntu 22.04 with an
+  undefined libstdc++ internal symbol (`__try_use_facet`); this was reported
+  for x86_64 after the 1.2.2 submission and is fixed by the baseline rebuild.
+
+Carried forward from 1.2.2 (already fixed, still in this release):
+
+* **musl compile error:** the bundled TinyXML-2 selected the non-standard
+  `fseeko64`/`ftello64` LFS64 aliases on 64-bit Unix, which musl libc >= 1.2.4
+  no longer provides. Those aliases are now used only under glibc
+  (`__GLIBC__`); everywhere else (musl, BSD, Apple, 32-bit Unix) the code uses
+  the standard `fseeko`/`ftello`. The fix was verified by compiling the
+  bundled sources in a musl x86_64 container (alpine; the failing
   configuration) and a glibc x86_64 container (debian), and a musl compile
   gate was added to riot's CI to keep it fixed.
-* **URL NOTE (fixed):** `https://med.inria.fr` times out in CRAN incoming
-  checks. All references now point to
+* **URL NOTE:** `https://med.inria.fr` times out in CRAN incoming checks. All
+  references now point to
   `https://gitlab.inria.fr/visages/medinria-public`.
 * The `clang-UBSAN` additional check only failed against the pre-fix rvtk VTK
   archives (the report predates the rvtk 0.3.0 archive rebuild by ~2 hours);
@@ -31,7 +50,7 @@ modernised 1.2.0 (which was archived from CRAN):
 * VTK support is now delegated to the
   [rvtk](https://CRAN.R-project.org/package=rvtk) package (now on CRAN),
   which supplies pre-compiled VTK libraries at install time; riot no longer
-  bundles VTK sources. riot requires rvtk (>= 0.3.0), the first release whose
+  bundles VTK sources. riot required rvtk (>= 0.3.0), the first release whose
   `configure` detects a clang + libc++ compiler (as used by CRAN's
   `r-devel-linux-x86_64-fedora-clang` flavor) and selects the matching
   libc++-built Linux archive instead of the GCC/libstdc++ one. riot links an
@@ -62,7 +81,10 @@ built-shared on macOS, Windows, Linux devel/release/oldrel-1, plus a
 clang + libc++ leg that asserts riot links the libc++-built archive). It
 round-trips riot's real shipped VTK files (`UF_left.vtk` / `UF_left.vtp`),
 so a regression in rvtk's archives or flags fails riot's CI before it can
-reach CRAN users.
+reach CRAN users. The rvtk 0.3.1 archives this release depends on are built
+and audited at the corrected baselines (Ubuntu 22.04 for Linux x86_64/aarch64,
+11.0 deployment target for macOS x86_64) by rvtk's own `prebuilt-audit`
+workflow.
 
 "Installed size" notes are expected: the package links pre-compiled static
 VTK libraries supplied by `rvtk` at install time; these are not
@@ -92,7 +114,9 @@ re-distributed with the tarball.
   fixed in 1.2.2 (see Resubmission note above).
 * `r-release-macos-*` WARNs on 1.2.0 were stale logs (pre-fix darwin
   archives with a newer macOS deployment target); the archives were rebuilt
-  with target 13.0 and rvtk 0.3.0 is green on all 13 CRAN flavors.
+  with target 13.0 for rvtk 0.3.0, and rvtk 0.3.1 further rebuilds the
+  x86_64 archive at 11.0 to match CRAN's `r-release-macos-x86_64` builder
+  exactly (see Resubmission note above).
 
 ## Notes for CRAN reviewers
 
@@ -104,12 +128,14 @@ re-distributed with the tarball.
   `inst/brand/NOTICE`). VTK is linked (not vendored) via the
   `rvtk` package under its BSD-3-Clause license. Provenance records are in
   `LICENSE.md` and `inst/brand/NOTICE`.
-* The rvtk dependency passes all CRAN check flavors: rvtk 0.3.0 (the
-  required version, `rvtk (>= 0.3.0)`) is green on all 13 flavors including
-  `r-devel-linux-x86_64-fedora-clang`. Early win-builder/R-hub runs against
-  rvtk 0.1.3 were affected by issues in that older release (not by riot);
-  the current R-hub Windows leg passes with the `local::.` workaround in
-  place.
+* The rvtk dependency passes all CRAN check flavors: rvtk 0.3.1 (the
+  required version, `rvtk (>= 0.3.1)`) passes all CRAN flavors, including
+  `r-devel-linux-x86_64-fedora-clang`; the v9.7.2 pre-built archives are
+  built and audited on the exact baselines CRAN's linux/macOS flavors link
+  against (refer to rvtk 0.3.1's own CRAN submission notes). Early win-builder
+  /R-hub runs against rvtk 0.1.3 were affected by issues in that older
+  release (not by riot); the current R-hub Windows leg passes with the
+  `local::.` workaround in place.
 * A null-pointer issue in the VTK reader (string point-data arrays) found by
   the clang-asan/clang-ubsan legs was fixed. The fix was verified locally on
   macOS (arm64): building the pre-fix snapshot with `-fsanitize=undefined`

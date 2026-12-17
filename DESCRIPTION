@@ -1,6 +1,6 @@
 Package: riot
 Title: R Inputs/Outputs for Tractography
-Version: 1.2.2
+Version: 1.2.3
 Authors@R: c(
     person(
         given = "Aymeric",
@@ -48,7 +48,7 @@ Imports:
     fiber,
     fs,
     rlang,
-    rvtk (>= 0.3.0)
+    rvtk (>= 0.3.1)
 Suggests: 
     knitr,
     pkgdown,
