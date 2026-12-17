@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">riot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,10 +39,17 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.2.2" id="riot-122">riot 1.2.2<a class="anchor" aria-label="anchor" href="#riot-122"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.2.3" id="riot-123">riot 1.2.3<a class="anchor" aria-label="anchor" href="#riot-123"></a></h2>
+<div class="section level4">
+<h4 id="dependencies-1-2-3">Dependencies<a class="anchor" aria-label="anchor" href="#dependencies-1-2-3"></a></h4>
+<ul><li>Bumped <code>rvtk (&gt;= 0.3.0)</code> to <code>rvtk (&gt;= 0.3.1)</code>. rvtk 0.3.1 rebuilds the pre-built Linux x86_64 (and aarch64) static VTK archives on an Ubuntu 22.04 baseline (GCC 11 / glibc 2.35) and the macOS x86_64 archive with an 11.0 deployment target, fixing load failures on Ubuntu 22.04 (undefined <code>__try_use_facet</code> symbols) and a link-time warning on CRAN’s <code>r-release-macos-x86_64</code> flavor. The stricter minimum guarantees riot installs against the corrected archives.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.2" id="riot-122">riot 1.2.2<a class="anchor" aria-label="anchor" href="#riot-122"></a></h2><p class="text-muted">CRAN release: 2026-12-11</p>
 <div class="section level4">
 <h4 id="bug-fixes-1-2-2">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-2-2"></a></h4>
-<ul><li>Fixed a compile error on musl-based systems (CRAN’s <code>musl</code> additional check): the bundled TinyXML-2 used the non-standard <code>fseeko64</code>/<code>ftello64</code> LFS64 aliases on 64-bit Unix, which musl libc &gt;= 1.2.4 no longer defines. They are now only used on non-musl 64-bit Unix; other Unix-like systems fall back to the standard <code>fseeko</code>/<code>ftello</code>.</li>
+<ul><li>Fixed a compile error on musl-based systems (CRAN’s <code>musl</code> additional check): the bundled TinyXML-2 used the non-standard <code>fseeko64</code>/<code>ftello64</code> LFS64 aliases on 64-bit Unix, which musl libc &gt;= 1.2.4 no longer defines. They are now used only on glibc 64-bit Unix; other Unix-like systems (musl, BSD, Apple, 32-bit Unix) fall back to the standard <code>fseeko</code>/<code>ftello</code>.</li>
 </ul></div>
 <div class="section level4">
 <h4 id="documentation-1-2-2">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-2-2"></a></h4>
