@@ -2,6 +2,8 @@
 
 ## riot 1.2.3
 
+CRAN release: 2026-12-18
+
 #### Dependencies
 
 - Bumped `rvtk (>= 0.3.0)` to `rvtk (>= 0.3.1)`. rvtk 0.3.1 rebuilds the
