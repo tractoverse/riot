@@ -25,4 +25,6 @@
 ^docker$
 .dockerignore
 ^vignettes/\.quarto$
-^vignettes/*_files$
+^vignettes/.*_files$
+^vignettes/.*\.html$
+^vignettes/.*\.R$
