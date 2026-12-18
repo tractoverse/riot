@@ -23,7 +23,11 @@ jobs:
           # Free standard Intel macOS runner (macos-15-intel, x64): covers the
           # macOS x86_64 flavor CRAN builds, which the arm64 macos-latest leg
           # does not. Standard-runner billing only (not a paid larger runner).
-          - {os: macos-15-intel, r: 'release', vtk: 'with'}
+          # Homebrew dropped Intel x86_64 bottles (Sept 2026), so `brew install
+          # vtk` on this runner now source-builds VTK + ~47 deps and fails; use
+          # the rvtk prebuilt darwin-x86_64 archive instead, which is also what
+          # CRAN's r-release-macos-x86_64 flavor actually uses.
+          - {os: macos-15-intel, r: 'release', vtk: 'with-darwin-prebuilt'}
           - {os: windows-latest, r: 'release', vtk: 'with'}
           - {os: ubuntu-latest,   r: 'devel',  vtk: 'with', http-user-agent: 'release'}
           - {os: ubuntu-latest,   r: 'release', vtk: 'with'}
@@ -62,7 +66,11 @@ jobs:
           use-public-rspm: true
 
       - name: Install VTK (macOS)
-        if: runner.os == 'macOS'
+        # Homebrew VTK only for the arm64 `with` leg (arm64 bottles still
+        # exist). The Intel leg (`with-darwin-prebuilt`) skips brew so rvtk's
+        # configure falls back to the prebuilt darwin-x86_64 archive, matching
+        # CRAN's r-release-macos-x86_64.
+        if: runner.os == 'macOS' && matrix.config.vtk == 'with'
         run: brew install vtk
       
       - name: Install VTK (Ubuntu)
@@ -154,6 +162,19 @@ jobs:
           stdlib <- conf[["VTK_STDLIB"]]
           cat("rvtk VTK_STDLIB:", stdlib, "\n")
           stopifnot(identical(stdlib, "libc++"))
+
+      # The Intel macOS leg intentionally uses rvtk's prebuilt darwin-x86_64
+      # archive (Homebrew dropped x86_64 bottles). Prove that is what got
+      # linked, not a silently-detected system VTK.
+      - name: Assert rvtk linked the darwin-x86_64 prebuilt archive (Intel macOS leg)
+        if: matrix.config.vtk == 'with-darwin-prebuilt'
+        shell: Rscript {0}
+        run: |
+          conf <- rvtk:::read_vtk_conf()
+          prebuilt <- conf[["VTK_PREBUILT"]]
+          arch <- conf[["VTK_ARCH"]]
+          cat("rvtk VTK_PREBUILT:", prebuilt, " VTK_ARCH:", arch, "\n")
+          stopifnot(identical(prebuilt, "yes"), identical(arch, "x86_64"))
 
       - uses: r-lib/actions/check-r-package@v2
         with:
