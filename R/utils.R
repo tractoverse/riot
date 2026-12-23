@@ -8,7 +8,7 @@ supported_formats <- function() {
 # nocov start
 check_dipy <- function() {
   if (!requireNamespace("reticulate", quietly = TRUE)) {
-    cli::cli_abort(c(
+    cli_abort_(c(
       "The {.pkg reticulate} package is required to read/write this format.",
       "i" = "Install it with {.run install.packages('reticulate')}."
     ))

@@ -23,7 +23,7 @@ retrieve_trk_endianness <- function(input_file) {
     if (sizeof_hdr_big == 1000L) {
       return(endian)
     } else {
-      cli::cli_abort(
+      cli_abort_(
         "File {.file {input_file}} is not in TRK format (header
                      sizes {sizeof_hdr_little}/{sizeof_hdr_big} in little/big
                      endian mode while 1000 was expected)."
@@ -142,14 +142,14 @@ read_trk <- function(input_file) {
   header$version <- readBin(fh, integer(), n = 1, size = 4, endian = endian)
   header$hdr_size <- readBin(fh, integer(), n = 1, size = 4, endian = endian)
   if (header$version != 2L) {
-    cli::cli_alert_warning(
+    cli_alert_warning_(
       "TRK file {.file {input_file}} has version {header$version}
                            while only version 2 is supported."
     )
   }
   if (header$hdr_size != 1000L) {
     # nocov start
-    cli::cli_alert_warning(
+    cli_alert_warning_(
       "TRK file {.file {input_file}} header field hdr_size is
                            {header$hdr_size}, must be 1000."
     )
@@ -173,7 +173,7 @@ read_trk <- function(input_file) {
   A <- header$vox2ras[1:3, 1:3]
   b <- header$vox2ras[1:3, 4]
   if (sum((A - diag(rep(1, 3)))^2) != 0 || sum((b - rep(0, 3))^2) != 0) {
-    cli::cli_alert_info(
+    cli_alert_info_(
       "Transforming voxel to real coordinates using rotation matrix {A} and translation vector {b}..."
     )
     coords <- A %*% rbind(flat$X, flat$Y, flat$Z) + b

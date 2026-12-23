@@ -44,11 +44,11 @@
 #' )
 #' uf_left_vtk2@bundle_data
 read_bundle <- function(file, reference_file = NULL, bundle_data = list()) {
-  input_file <- fs::path_expand(file)
-  input_file <- fs::path_norm(input_file)
-  ext <- fs::path_ext(input_file)
+  input_file <- path.expand(file)
+  input_file <- normalizePath(input_file, winslash = "/", mustWork = FALSE)
+  ext <- tools::file_ext(input_file)
   if (!(ext %in% supported_formats())) {
-    cli::cli_abort(
+    cli_abort_(
       "The extension {.file {ext}} is not yet supported. Currently supported formats for import are {.file {supported_formats()}}."
     )
   }
@@ -67,14 +67,18 @@ read_bundle <- function(file, reference_file = NULL, bundle_data = list()) {
     result <- read_trk(input_file)
   } else if (ext %in% c("trx", "fib", "dpy")) {
     if (is.null(reference_file)) {
-      cli::cli_abort(
+      cli_abort_(
         "For {.file {ext}} files, a reference image must be provided to load the bundle."
       )
     }
     # nocov start
     check_dipy()
-    reference_file <- fs::path_expand(reference_file)
-    reference_file <- fs::path_norm(reference_file)
+    reference_file <- path.expand(reference_file)
+    reference_file <- normalizePath(
+      reference_file,
+      winslash = "/",
+      mustWork = FALSE
+    )
     tgm <- io_streamline$load_tractogram(input_file, reference_file)
     raw_streamlines <- tgm$get_streamlines_copy()
     n_streamlines <- length(raw_streamlines)
@@ -122,13 +126,13 @@ read_bundle <- function(file, reference_file = NULL, bundle_data = list()) {
     if (fiber::is_bundle(result)) {
       result@bundle_data <- bundle_data
     } else {
-      cli::cli_warn(
+      cli_warn_(
         "{.arg bundle_data} is ignored when the file contains a single streamline."
       )
     }
   }
 
-  cli::cli_alert_success(
+  cli_alert_success_(
     "The bundle stored in {.file {input_file}} has been successfully imported."
   )
   result

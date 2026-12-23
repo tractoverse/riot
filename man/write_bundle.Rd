@@ -45,7 +45,7 @@ additional attributes assigned to either streamlines or points.
 \examples{
 uf_left  <- read_bundle(system.file("extdata", "UF_left.vtp",  package = "riot"))
 \dontrun{
-out <- fs::file_temp(ext = ".vtp")
+out <- tempfile(fileext = ".vtp")
 write_bundle(uf_left, file = out)
 }
 }
