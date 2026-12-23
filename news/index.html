@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">riot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,9 +35,17 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/tractoverse/riot/blob/v1.2.3/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/tractoverse/riot/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="riot-development-version">riot (development version)<a class="anchor" aria-label="anchor" href="#riot-development-version"></a></h2>
+<div class="section level4">
+<h4 id="dependencies-development-version">Dependencies<a class="anchor" aria-label="anchor" href="#dependencies-development-version"></a></h4>
+<ul><li>
+<code>cli</code>, <code>fs</code> and <code>rlang</code> are no longer hard Imports. <code>cli</code> is now an optional dependency: when installed, messages are styled as before; otherwise the package falls back to base R <code><a href="https://rdrr.io/r/base/stop.html" class="external-link">stop()</a></code>, <code><a href="https://rdrr.io/r/base/warning.html" class="external-link">warning()</a></code>, and <code><a href="https://rdrr.io/r/base/message.html" class="external-link">message()</a></code> calls. <code>fs</code> and <code>rlang</code> calls were replaced with base R equivalents (<code><a href="https://rdrr.io/r/base/path.expand.html" class="external-link">path.expand()</a></code>, <code><a href="https://rdrr.io/r/base/normalizePath.html" class="external-link">normalizePath()</a></code>, <code><a href="https://rdrr.io/r/tools/fileutils.html" class="external-link">tools::file_ext()</a></code>, <code><a href="https://rdrr.io/r/tools/fileutils.html" class="external-link">tools::file_path_sans_ext()</a></code>, <code><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files()</a></code>, <code><a href="https://rdrr.io/r/base/substitute.html" class="external-link">substitute()</a></code>/<code><a href="https://rdrr.io/r/base/deparse.html" class="external-link">deparse1()</a></code>), so they are now only Suggested for their convenience in examples and tests.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.3" id="riot-123">riot 1.2.3<a class="anchor" aria-label="anchor" href="#riot-123"></a></h2><p class="text-muted">CRAN release: 2026-12-18</p>
 <div class="section level4">

@@ -1,5 +1,25 @@
 # Changelog
 
+## riot (development version)
+
+#### Dependencies
+
+- `cli`, `fs` and `rlang` are no longer hard Imports. `cli` is now an
+  optional dependency: when installed, messages are styled as before;
+  otherwise the package falls back to base R
+  [`stop()`](https://rdrr.io/r/base/stop.html),
+  [`warning()`](https://rdrr.io/r/base/warning.html), and
+  [`message()`](https://rdrr.io/r/base/message.html) calls. `fs` and
+  `rlang` calls were replaced with base R equivalents
+  ([`path.expand()`](https://rdrr.io/r/base/path.expand.html),
+  [`normalizePath()`](https://rdrr.io/r/base/normalizePath.html),
+  [`tools::file_ext()`](https://rdrr.io/r/tools/fileutils.html),
+  [`tools::file_path_sans_ext()`](https://rdrr.io/r/tools/fileutils.html),
+  [`list.files()`](https://rdrr.io/r/base/list.files.html),
+  [`substitute()`](https://rdrr.io/r/base/substitute.html)/[`deparse1()`](https://rdrr.io/r/base/deparse.html)),
+  so they are now only Suggested for their convenience in examples and
+  tests.
+
 ## riot 1.2.3
 
 CRAN release: 2026-12-18

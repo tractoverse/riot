@@ -65,7 +65,7 @@ out <- tempfile(fileext = ".vtk")
 write_bundle(b, out)
 #> Number of streamlines: 2042
 #> Number of arrays: 0
-#> ✔ The bundle stored in `b` has been successfully exported to '/tmp/RtmpFhbgwO/file1aaa255355c.vtk'.
+#> ✔ The bundle stored in `b` has been successfully exported to '/tmp/Rtmps5NOQE/file1add58ad63d3.vtk'.
 ```
 
 ## Internal functions
