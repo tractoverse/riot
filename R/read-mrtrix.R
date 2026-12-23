@@ -1,14 +1,14 @@
 read_header <- function(file_path) {
   header <- list()
   all_lines <- suppressWarnings(readLines(file_path))
-  ext <- fs::path_ext(file_path)
+  ext <- tools::file_ext(file_path)
   if (length(all_lines) < 4L) {
     if (ext == "tck") {
-      cli::cli_abort(
+      cli_abort_(
         "File {.file {file_path}} is not in TCK format: too few lines."
       )
     } else {
-      cli::cli_alert_warning(
+      cli_alert_warning_(
         "File {.file {file_path}} is not in TSF format: too few lines. Skipping file..."
       )
       return(header)
@@ -16,12 +16,12 @@ read_header <- function(file_path) {
   }
   header$id <- all_lines[1]
   if (ext == "tck" && header$id != "mrtrix tracks") {
-    cli::cli_abort(
+    cli_abort_(
       "File {.file {file_path}} is not in TCK format: invalid first line."
     )
   }
   if (ext == "tsf" && header$id != "mrtrix track scalars") {
-    cli::cli_alert_warning(
+    cli_alert_warning_(
       "File {.file {file_path}} is not in TSF format: invalid first line. Skipping file..."
     )
     return(header)
@@ -39,7 +39,7 @@ read_header <- function(file_path) {
         file_parts <- unlist(strsplit(lvalue, " "))
         header$derived$filename_part <- trimws(file_parts[1])
         if (header$derived$filename_part != ".") {
-          cli::cli_abort("Multi-file TCK/TSF files are not supported.")
+          cli_abort_("Multi-file TCK/TSF files are not supported.")
         }
         header$derived$data_offset <- as.integer(trimws(file_parts[2]))
       }
@@ -48,10 +48,10 @@ read_header <- function(file_path) {
   all_lines <- NULL
   valid_datatypes <- c("Float32BE", "Float32LE", "Float64BE", "Float64LE")
   if (!header$datatype %in% valid_datatypes) {
-    cli::cli_abort("Invalid datatype in TCK/TSF file header")
+    cli_abort_("Invalid datatype in TCK/TSF file header")
   }
   if (is.null(header$derived$data_offset)) {
-    cli::cli_abort("Invalid TCK file, missing file offset header entry.")
+    cli_abort_("Invalid TCK file, missing file offset header entry.")
   }
   header$derived$endian <- "little"
   if (endsWith(header$datatype, "BE")) {
@@ -160,43 +160,47 @@ read_tsf <- function(file_path) {
 read_mrtrix <- function(input_file) {
   tck_data <- read_tck(input_file)
   tracks <- tck_data$tracks
-  tsf_files <- fs::dir_ls(fs::path_dir(input_file), glob = "*.tsf")
+  tsf_files <- list.files(
+    dirname(input_file),
+    pattern = "\\.tsf$",
+    full.names = TRUE
+  )
   for (tsf_file in tsf_files) {
     tsf_data <- read_tsf(tsf_file)
     if (
       is.null(tck_data$header$timestamp) || is.null(tsf_data$header$timestamp)
     ) {
-      cli::cli_alert_warning(
+      cli_alert_warning_(
         "The field {.field timestamp} is missing from either the TCK or the TSF file. Cannot verify file compatibility using time stamps."
       )
     } else {
       if (tck_data$header$timestamp != tsf_data$header$timestamp) {
-        cli::cli_alert_info(
+        cli_alert_info_(
           "Skipping file {.file {tsf_file}} because time stamps do not match."
         )
         next
       }
     }
     if (is.null(tck_data$header$count) || is.null(tsf_data$header$count)) {
-      cli::cli_alert_warning(
+      cli_alert_warning_(
         "The field {.field count} is missing from either the TCK or the TSF file. Cannot verify file compatibility using streamline counts."
       )
     } else {
       if (tck_data$header$count != tsf_data$header$count) {
-        cli::cli_alert_info(
+        cli_alert_info_(
           "Skipping file {.file {tsf_file}} because streamline counts do not match."
         )
         next
       }
     }
     if (length(tracks$X) != length(tsf_data$scalars$merged)) {
-      cli::cli_alert_info(
+      cli_alert_info_(
         "Skipping file {.file {tsf_file}} because point counts do not match."
       )
       next
     }
     # Append scalar column from TSF
-    scalar_name <- fs::path_ext_remove(fs::path_file(tsf_file))
+    scalar_name <- tools::file_path_sans_ext(basename(tsf_file))
     tracks[[scalar_name]] <- tsf_data$scalars$merged
   }
   flat_list_to_bundle(tracks)

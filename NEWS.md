@@ -1,3 +1,15 @@
+# riot (development version)
+
+### Dependencies
+
+* `cli`, `fs` and `rlang` are no longer hard Imports. `cli` is now an
+  optional dependency: when installed, messages are styled as before; otherwise
+  the package falls back to base R `stop()`, `warning()`, and `message()`
+  calls. `fs` and `rlang` calls were replaced with base R equivalents
+  (`path.expand()`, `normalizePath()`, `tools::file_ext()`,
+  `tools::file_path_sans_ext()`, `list.files()`, `substitute()`/`deparse1()`),
+  so they are now only Suggested for their convenience in examples and tests.
+
 # riot 1.2.3
 
 ### Dependencies

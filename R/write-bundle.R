@@ -22,22 +22,22 @@
 #' @examples
 #' uf_left  <- read_bundle(system.file("extdata", "UF_left.vtp",  package = "riot"))
 #' \dontrun{
-#' out <- fs::file_temp(ext = ".vtp")
+#' out <- tempfile(fileext = ".vtp")
 #' write_bundle(uf_left, file = out)
 #' }
 write_bundle <- function(x, file, reference_file = NULL) {
-  xq <- rlang::enquo(x)
+  xq <- deparse1(substitute(x))
   if (!fiber::is_bundle(x)) {
-    cli::cli_abort(
-      "The input object {.code {rlang::as_label(xq)}} is not of class {.cls bundle}."
+    cli_abort_(
+      "The input object {.code {xq}} is not of class {.cls bundle}."
     )
   }
 
-  output_file <- fs::path_expand(file)
-  output_file <- fs::path_norm(output_file)
-  ext <- fs::path_ext(output_file)
+  output_file <- path.expand(file)
+  output_file <- normalizePath(output_file, winslash = "/", mustWork = FALSE)
+  ext <- tools::file_ext(output_file)
   if (!(ext %in% supported_formats())) {
-    cli::cli_abort(
+    cli_abort_(
       "The extension {.file {ext}} is not yet supported. Currently supported formats for exporting are {.file {supported_formats()}}."
     )
   }
@@ -53,14 +53,18 @@ write_bundle <- function(x, file, reference_file = NULL) {
     }
   } else {
     if (is.null(reference_file)) {
-      cli::cli_abort(
+      cli_abort_(
         "For {.file {ext}} files, a reference image must be provided to save the bundle."
       )
     }
     # nocov start
     check_dipy()
-    reference_file <- fs::path_expand(reference_file)
-    reference_file <- fs::path_norm(reference_file)
+    reference_file <- path.expand(reference_file)
+    reference_file <- normalizePath(
+      reference_file,
+      winslash = "/",
+      mustWork = FALSE
+    )
     n_streamlines <- length(x@streamlines)
 
     # Coordinate matrices (n_pts × 3) for each streamline
@@ -107,8 +111,8 @@ write_bundle <- function(x, file, reference_file = NULL) {
     # nocov end
   }
 
-  cli::cli_alert_success(
-    "The bundle stored in {.code {rlang::as_label(xq)}} has been successfully exported to {.file {output_file}}."
+  cli_alert_success_(
+    "The bundle stored in {.code {xq}} has been successfully exported to {.file {output_file}}."
   )
   invisible(x)
 }
